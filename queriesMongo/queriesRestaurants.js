@@ -3,7 +3,7 @@
 // ---------------------------------------------------
 
 //-1 Escriu una consulta per mostrar tots els documents en la col·lecció Restaurants.
-db["restaurants"].find()
+db.restaurants.find()
 
 //-2 Escriu una consulta per mostrar el restaurant_id, name, borough i cuisine per tots els documents en la col·lecció Restaurants.
 db.restaurants.find({}, {restaurant_id: 1, name: 1, borough: 1, cuisine: 1 })
@@ -21,7 +21,7 @@ db.restaurants.find({borough : "Bronx"},{})
 db.restaurants.find({borough : "Bronx"}).limit(5)
 
 //-7 Escriu una consulta per mostrar el pròxim 5 restaurants després de saltar els primers 5 del Bronx.
-b.restaurants.find({borough : "Bronx"}).skip(5).limit(5)
+db.restaurants.find({borough : "Bronx"}).skip(5).limit(5)
 
 //-8 Escriu una consulta per trobar els restaurants que tenen un score de més de 90.
  db.restaurants.find({"grades.score" : {$gt :90}}, { name: 1, _id: 0})
@@ -54,7 +54,8 @@ db.restaurants.find({ name : /ces$/ }, {name: 1, borough: 1,  cuisine:1, _id: 0}
 db.restaurants.find({ name : /Reg/ }, {name: 1, borough: 1,  cuisine:1, _id: 0})
 
 //-17 Escriu una consulta per trobar els restaurants que pertanyen al Bronx i van preparar qualsevol plat americà o xinès.
-db.restaurants.find({ borough : "Bronx" ,cuisine: "American", cuisine: "Chinese"}, {name: 1, borough: 1,  cuisine:1, _id: 0})
+            // error -> db.restaurants.find({ borough : "Bronx" ,cuisine: "American", cuisine: "Chinese"}, {name: 1, borough: 1,  cuisine:1, _id: 0})
+db.restaurants.find({ borough: "Bronx", $or: [  { cuisine: "American" },  { cuisine: "Chinese" } ]}, { name: 1, borough: 1, cuisine: 1, _id: 0 })
 
 //-18 Escriu una consulta per trobar el restaurant_id, name, borough i cuisine per a aquells restaurants que pertanyen a Staten Island o Queens o Bronx o Brooklyn.
 db.restaurants.find({ borough :{ $in:[ "Bronx" , "Brooklyn", "Queens", "Staten Island"]}},{restaurant_id: 1, name: 1, borough: 1,  cuisine:1, _id: 0})
